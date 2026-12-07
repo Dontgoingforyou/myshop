@@ -1,0 +1,247 @@
+:root {
+    --bg: #f5f5f7;
+    --sheet: #ffffff;
+    --ink: #1d1d1f;
+    --muted: #6e6e73;
+    --line: rgba(0, 0, 0, 0.08);
+    --chip: #e8e8ed;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    font-size: 1rem;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.masthead {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: rgba(245, 245, 247, 0.86);
+    border-bottom: 1px solid var(--line);
+    backdrop-filter: blur(16px);
+}
+
+.masthead-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0.9rem 1.5rem;
+}
+
+.logo {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+}
+
+.cart {
+    margin: 0;
+    padding: 0.35rem 0.75rem;
+    color: var(--muted);
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+.shell {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2.25rem 1.5rem 4rem;
+}
+
+.catalog-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.catalog-head h1,
+.product-info h1 {
+    margin: 0;
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+}
+
+.catalog-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 1.25rem 0 1.75rem;
+}
+
+.filters a {
+    padding: 0.4rem 0.85rem;
+    color: var(--ink);
+    background: var(--chip);
+    border-radius: 999px;
+    font-size: 0.92rem;
+}
+
+.filters a.is-active,
+.filters a:hover {
+    color: #fff;
+    background: var(--ink);
+}
+
+.product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0.65rem 0.65rem 1rem;
+    background: var(--sheet);
+    border-radius: 22px;
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease;
+}
+
+.item:hover {
+    transform: translateY(-3px);
+}
+
+.item-media,
+.product-media {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #ececef;
+    border-radius: 16px;
+}
+
+.item-media {
+    aspect-ratio: 1;
+    margin-bottom: 0.7rem;
+}
+
+.item-media img,
+.product-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.item-media:has(.no-image),
+.product-media:has(.no-image) {
+    background: #fff;
+}
+
+img.no-image {
+    object-fit: contain;
+}
+
+.item-name {
+    padding: 0 0.45rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+.item .price {
+    padding: 0 0.45rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.empty {
+    margin: 0;
+    color: var(--muted);
+}
+
+.product-detail {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(280px, 0.9fr);
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.product-media {
+    aspect-ratio: 1;
+    min-height: 320px;
+}
+
+.crumb {
+    display: inline-block;
+    margin-bottom: 0.85rem;
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+.crumb:hover {
+    color: var(--ink);
+}
+
+.product-info .price {
+    margin: 0.85rem 0 0;
+    font-size: 1.35rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+}
+
+.stock {
+    display: inline-block;
+    margin: 0.85rem 0 0;
+    padding: 0.2rem 0.65rem;
+    color: #0f6b3c;
+    background: #e7f6ee;
+    border-radius: 999px;
+    font-size: 0.85rem;
+}
+
+.description {
+    max-width: 38rem;
+    margin-top: 1.5rem;
+    color: #3a3a3c;
+}
+
+.description p {
+    margin: 0 0 0.85rem;
+}
+
+@media (max-width: 720px) {
+    .catalog-head,
+    .product-detail {
+        display: block;
+    }
+
+    .catalog-note {
+        margin-top: 0.4rem;
+    }
+
+    .product-media {
+        margin-bottom: 1.5rem;
+    }
+}

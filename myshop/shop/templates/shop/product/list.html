@@ -1,0 +1,42 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}
+    {% if category %}{{ category.name }}{% else %}Товары{% endif %}
+{% endblock %}
+
+{% block content %}
+    <section class="catalog">
+        <header class="catalog-head">
+            <h1>{% if category %}{{ category.name }}{% else %}Товары{% endif %}</h1>
+            <p class="catalog-note">
+                {% if products %}{{ products|length }} в наличии{% else %}Пока пусто{% endif %}
+            </p>
+        </header>
+        <nav class="filters" aria-label="Категории">
+            <a href="{% url 'shop:product_list' %}" {% if not category %}class="is-active"{% endif %}>Все</a>
+            {% for c in categories %}
+            <a href="{{ c.get_absolute_url }}" {% if category.slug == c.slug %}class="is-active"{% endif %}>{{ c.name }}</a>
+            {% endfor %}
+        </nav>
+        {% if products %}
+        <div class="product-list">
+            {% for product in products %}
+            <a class="item" href="{{ product.get_absolute_url }}">
+                <span class="item-media">
+                    {% if product.image %}
+                    <img src="{{ product.image.url }}" alt="">
+                    {% else %}
+                    <img class="no-image" src="{% static 'img/no_image.png' %}" alt="Фото отсутствует">
+                    {% endif %}
+                </span>
+                <span class="item-name">{{ product.name }}</span>
+                <span class="price">{{ product.price }} руб.</span>
+            </a>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="empty">В этой категории пока нет товаров.</p>
+        {% endif %}
+    </section>
+{% endblock %}

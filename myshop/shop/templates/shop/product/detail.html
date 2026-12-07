@@ -1,0 +1,27 @@
+{% extends "shop/base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ product.name }}
+{% endblock %}
+
+{% block content %}
+    <article class="product-detail">
+        <div class="product-media">
+            {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}">
+            {% else %}
+            <img class="no-image" src="{% static 'img/no_image.png' %}" alt="Фото отсутствует">
+            {% endif %}
+        </div>
+        <div class="product-info">
+            <a class="crumb" href="{{ product.category.get_absolute_url }}">{{ product.category }}</a>
+            <h1>{{ product.name }}</h1>
+            <p class="price">{{ product.price }} руб.</p>
+            <p class="stock">В наличии</p>
+            {% if product.description %}
+            <div class="description">{{ product.description|linebreaks }}</div>
+            {% endif %}
+        </div>
+    </article>
+{% endblock %}
