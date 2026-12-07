@@ -59,6 +59,9 @@
     {% endif %}
     <p class="cart-actions">
         <a href="{% url 'shop:product_list' %}">Продолжить покупки</a>
+        {% if cart %}
+        <a class="checkout" href="{% url 'orders:order_create' %}">Оформить заказ</a>
+        {% endif %}
     </p>
 </section>
 {% endblock %}

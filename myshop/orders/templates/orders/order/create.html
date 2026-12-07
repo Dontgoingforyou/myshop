@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block title %}Оформление заказа{% endblock %}
+
+{% block content %}
+<section class="order-page">
+    <h1>Оформление заказа</h1>
+    {% if cart %}
+    <div class="order-layout">
+        <form action="{% url 'orders:order_create' %}" method="post" class="order-form">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Оформить заказ</button>
+        </form>
+        <aside class="order-info">
+            <h2>Ваш заказ</h2>
+            <ul>
+                {% for item in cart %}
+                <li>
+                    <span>{{ item.product.name }} × {{ item.quantity }}</span>
+                    <span>{{ item.total_price }} руб.</span>
+                </li>
+                {% endfor %}
+            </ul>
+            <p class="order-total">Всего: {{ cart.get_total_price }} руб.</p>
+        </aside>
+    </div>
+    {% else %}
+    <p class="empty">В корзине пока ничего нет.</p>
+    <p class="cart-actions">
+        <a class="checkout" href="{% url 'shop:product_list' %}">В каталог</a>
+    </p>
+    {% endif %}
+</section>
+{% endblock %}
