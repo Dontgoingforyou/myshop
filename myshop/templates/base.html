@@ -11,7 +11,13 @@
     <header class="masthead">
         <div class="masthead-inner">
             <a href="{% url 'shop:product_list' %}" class="logo">Мой магазин</a>
-            <p class="cart">Корзина пуста</p>
+            <p class="cart">
+                <a href="{% url 'cart:cart_detail' %}">
+                    {% with total_items=cart|length %}
+                        {% if total_items %}Корзина · {{ total_items }} шт.{% else %}Корзина пуста{% endif %}
+                    {% endwith %}
+                </a>
+            </p>
         </div>
     </header>
     <main class="shell">

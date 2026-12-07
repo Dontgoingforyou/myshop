@@ -34,6 +34,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.postgres',
 
+    'cart',
     'shop',
 ]
 
@@ -52,13 +53,14 @@ ROOT_URLCONF = 'core.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'cart.context_processors.cart',
             ],
         },
     },
@@ -101,8 +103,11 @@ USE_I18N = env_bool('USE_I18N', default=True)
 USE_TZ = env_bool('USE_TZ', default=True)
 
 STATIC_URL = os.getenv('STATIC_URL', 'static/')
+STATICFILES_DIRS = [BASE_DIR / 'static']
 MEDIA_URL = os.getenv('MEDIA_URL', 'media/')
 MEDIA_ROOT = BASE_DIR / 'media'
+
+CART_SESSION_ID = 'cart'
 
 MAILERS = {
     'default': {
