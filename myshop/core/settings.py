@@ -1,5 +1,6 @@
 import os
 from pathlib import Path
+from urllib.parse import quote
 
 from dotenv import load_dotenv
 
@@ -110,8 +111,31 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 CART_SESSION_ID = 'cart'
 
+email_port = int(os.getenv('EMAIL_PORT', '587'))
+email_use_ssl = env_bool('EMAIL_USE_SSL', default=email_port == 465)
+email_use_tls = env_bool('EMAIL_USE_TLS', default=False) and not email_use_ssl
+
+DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'webmaster@localhost')
+
+CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL') or (
+    'amqp://{user}:{password}@{host}:{port}//'.format(
+        user=quote(os.getenv('RABBITMQ_USER', 'guest'), safe=''),
+        password=quote(os.getenv('RABBITMQ_PASSWORD', 'guest'), safe=''),
+        host=os.getenv('RABBITMQ_HOST', '127.0.0.1'),
+        port=os.getenv('RABBITMQ_PORT', '5672'),
+    )
+)
+
 MAILERS = {
     'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+        'BACKEND': 'django.core.mail.backends.smtp.EmailBackend',
+        'OPTIONS': {
+            'host': os.getenv('EMAIL_HOST', ''),
+            'port': email_port,
+            'username': os.getenv('EMAIL_HOST_USER', ''),
+            'password': os.getenv('EMAIL_HOST_PASSWORD', ''),
+            'use_tls': email_use_tls,
+            'use_ssl': email_use_ssl,
+        },
     },
 }
