@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Оплата отменена{% endblock %}
+
+{% block content %}
+<section class="order-page">
+    <h1>Оплата отменена</h1>
+    <div class="order-done">
+        <p>Платёж не был завершён. Заказ сохранён, его можно оплатить ещё раз.</p>
+        <p class="cart-actions">
+            <a class="checkout" href="{% url 'payment:process' %}">Вернуться к оплате</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

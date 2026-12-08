@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block title %}Оплата прошла{% endblock %}
+
+{% block content %}
+<section class="order-page">
+    <h1>Оплата прошла</h1>
+    <div class="order-done">
+        <p>Платёж принят. Спасибо за заказ.</p>
+        <p class="cart-actions">
+            <a class="checkout" href="{% url 'shop:product_list' %}">В каталог</a>
+        </p>
+    </div>
+</section>
+{% endblock %}

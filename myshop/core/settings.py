@@ -37,6 +37,7 @@ INSTALLED_APPS = [
 
     'cart',
     'orders',
+    'payment',
     'shop',
 ]
 
@@ -116,6 +117,9 @@ email_use_ssl = env_bool('EMAIL_USE_SSL', default=email_port == 465)
 email_use_tls = env_bool('EMAIL_USE_TLS', default=False) and not email_use_ssl
 
 DEFAULT_FROM_EMAIL = os.getenv('DEFAULT_FROM_EMAIL', 'webmaster@localhost')
+
+YOOKASSA_SHOP_ID = os.environ['YOOKASSA_SHOP_ID']
+YOOKASSA_SECRET_KEY = os.environ['YOOKASSA_SECRET_KEY']
 
 CELERY_BROKER_URL = os.getenv('CELERY_BROKER_URL') or (
     'amqp://{user}:{password}@{host}:{port}//'.format(

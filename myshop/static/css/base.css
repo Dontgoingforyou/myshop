@@ -346,6 +346,12 @@ img.no-image {
     border-radius: 999px;
 }
 
+button.checkout {
+    border: 0;
+    font: inherit;
+    cursor: pointer;
+}
+
 .cart-actions .checkout {
     color: #fff;
 }
