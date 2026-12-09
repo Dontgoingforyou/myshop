@@ -26,7 +26,7 @@ ALLOWED_HOSTS = [
     if host.strip()
 ]
 if DEBUG:
-    ALLOWED_HOSTS += ['.lhr.life', '.trycloudflare.com']
+    ALLOWED_HOSTS += ['.localhost', '127.0.0.1', '[::1]', '.lhr.life', '.trycloudflare.com']
 
 INSTALLED_APPS = [
     'django.contrib.admin',
