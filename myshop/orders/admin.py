@@ -16,9 +16,10 @@ class OrderAdmin(admin.ModelAdmin):
         'email',
         'address',
         'postal_code',
-        'city', 'paid',
+        'city', 'paid', 'yookassa_id',
         'created_at',
         'updated_at'
         ]
     list_filter = ['paid', 'created_at', 'updated_at']
+    readonly_fields = ['yookassa_id']
     inlines = [OrderItemInline]

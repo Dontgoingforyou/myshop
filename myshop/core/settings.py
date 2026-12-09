@@ -25,6 +25,8 @@ ALLOWED_HOSTS = [
     for host in os.getenv('ALLOWED_HOSTS', '').split(',')
     if host.strip()
 ]
+if DEBUG:
+    ALLOWED_HOSTS += ['.lhr.life', '.trycloudflare.com']
 
 INSTALLED_APPS = [
     'django.contrib.admin',

@@ -12,6 +12,7 @@ class Order(models.Model):
     created_at = models.DateTimeField('Дата создания', auto_now_add=True)
     updated_at = models.DateTimeField('Дата обновления', auto_now=True)
     paid = models.BooleanField('Оплачен', default=False)
+    yookassa_id = models.CharField('Номер платежа', max_length=250, blank=True)
 
     class Meta:
         verbose_name = 'Заказ'
