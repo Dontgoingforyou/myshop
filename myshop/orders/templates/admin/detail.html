@@ -1,0 +1,138 @@
+{% extends "admin/base_site.html" %}
+
+{% block title %}
+    Заказ {{ order.id }} {{ block.super }}
+{% endblock %}
+
+{% block extrastyle %}
+    {{ block.super }}
+    <style>
+        .order-summary table,
+        .order-items {
+            width: 100%;
+        }
+
+        .order-summary th {
+            width: 14rem;
+        }
+
+        .order-items .num {
+            width: 10rem;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .order-items tr.total td {
+            font-weight: 600;
+            border-top: 1px solid var(--hairline-color);
+        }
+
+        @media print {
+            #header,
+            .breadcrumbs,
+            .object-tools,
+            #nav-sidebar,
+            .toggle-nav-sidebar,
+            #user-tools {
+                display: none !important;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block breadcrumbs %}
+    <ol class="breadcrumbs">
+        <li><a href="{% url "admin:index" %}">Главная</a></li>
+        <li><a href="{% url "admin:orders_order_changelist" %}">Заказы</a></li>
+        <li><a href="{% url "admin:orders_order_change" order.id %}">Заказ {{ order.id }}</a></li>
+        <li aria-current="page">Детали</li>
+    </ol>
+{% endblock %}
+
+{% block content_title %}
+    <h1>Заказ {{ order.id }}</h1>
+{% endblock %}
+
+{% block object-tools %}
+    <ul class="object-tools">
+        <li><a href="#" onclick="window.print(); return false;">Печать</a></li>
+    </ul>
+{% endblock %}
+
+{% block content %}
+    <div class="module order-summary">
+        <h2>Данные заказа</h2>
+        <table>
+            <tr>
+                <th>Создан</th>
+                <td>{{ order.created_at|date:"d.m.Y H:i" }}</td>
+            </tr>
+            <tr>
+                <th>Клиент</th>
+                <td>{{ order.first_name }} {{ order.last_name }}</td>
+            </tr>
+            <tr>
+                <th>Email</th>
+                <td><a href="mailto:{{ order.email }}">{{ order.email }}</a></td>
+            </tr>
+            <tr>
+                <th>Адрес</th>
+                <td>{{ order.address }}</td>
+            </tr>
+            <tr>
+                <th>Почтовый индекс</th>
+                <td>{{ order.postal_code }}</td>
+            </tr>
+            <tr>
+                <th>Город</th>
+                <td>{{ order.city }}</td>
+            </tr>
+            <tr>
+                <th>Всего</th>
+                <td>{{ order.get_total_cost }} руб.</td>
+            </tr>
+            <tr>
+                <th>Статус</th>
+                <td>{% if order.paid %}Оплачен{% else %}Не оплачен{% endif %}</td>
+            </tr>
+            <tr>
+                <th>Номер платежа</th>
+                <td>{{ order.yookassa_id|default:"—" }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <div class="module">
+        <h2>Товары</h2>
+        <table class="order-items">
+            <thead>
+                <tr>
+                    <th>Товар</th>
+                    <th class="num">Цена</th>
+                    <th class="num">Количество</th>
+                    <th class="num">Всего</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in order.items.all %}
+                    <tr class="row{% cycle "1" "2" %}">
+                        <td>{{ item.product.name }}</td>
+                        <td class="num">{{ item.price }} руб.</td>
+                        <td class="num">{{ item.quantity }}</td>
+                        <td class="num">{{ item.get_cost }} руб.</td>
+                    </tr>
+                {% empty %}
+                    <tr>
+                        <td colspan="4">В заказе нет товаров</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+            <tfoot>
+                <tr class="total">
+                    <td colspan="3">Всего</td>
+                    <td class="num">{{ order.get_total_cost }} руб.</td>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+{% endblock %}

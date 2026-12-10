@@ -3,6 +3,8 @@ import datetime
 
 from django.http import HttpResponse
 from django.contrib import admin
+from django.urls import reverse
+from django.utils.html import format_html
 from .models import Order, OrderItem
 
 
@@ -44,9 +46,15 @@ class OrderAdmin(admin.ModelAdmin):
         'postal_code',
         'city', 'paid', 'yookassa_id',
         'created_at',
-        'updated_at'
+        'updated_at',
+        'order_detail',
         ]
     list_filter = ['paid', 'created_at', 'updated_at']
     readonly_fields = ['yookassa_id']
     inlines = [OrderItemInline]
     actions = [export_to_csv]
+
+    @admin.display(description='Детали')
+    def order_detail(self, obj):
+        url = reverse('orders:admin_order_detail', args=[obj.id])
+        return format_html('<a href="{}">Посмотреть</a>', url)
