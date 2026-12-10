@@ -1,10 +1,16 @@
+import weasyprint
+
 from cart.cart import Cart
-from .forms import OrderCreateForm
-from .models import OrderItem, Order
-from django.urls import reverse
-from django.shortcuts import render, redirect, get_object_or_404
+from django.conf import settings
 from django.contrib import admin
 from django.contrib.admin.views.decorators import staff_member_required
+from django.http import HttpResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.template.loader import render_to_string
+from django.urls import reverse
+
+from .forms import OrderCreateForm
+from .models import Order, OrderItem
 from .tasks import order_created
 
 
@@ -29,3 +35,14 @@ def order_create(request):
 def admin_order_detail(request, order_id):
     order = get_object_or_404(Order, id=order_id)
     return render(request, 'admin/detail.html', {'order': order, **admin.site.each_context(request)})
+
+
+@staff_member_required
+def admin_order_pdf(request, order_id):
+    order = get_object_or_404(Order, id=order_id)
+    html = render_to_string('orders/order/pdf.html', {'order': order})
+    response = HttpResponse(content_type='application/pdf')
+    response['Content-Disposition'] = f'inline; filename="order_{order.id}.pdf"'
+    stylesheet = settings.BASE_DIR / 'static' / 'css' / 'pdf.css'
+    weasyprint.HTML(string=html).write_pdf(response, stylesheets=[weasyprint.CSS(stylesheet)])
+    return response

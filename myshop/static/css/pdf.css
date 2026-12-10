@@ -1,0 +1,60 @@
+body {
+    font-family: "DejaVu Sans", sans-serif;
+    font-size: 14px;
+    color: #222;
+}
+
+h1 {
+    margin-bottom: 0;
+    color: #333;
+}
+
+.secondary {
+    margin-left: 12px;
+    color: #666;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    text-align: left;
+    border-bottom: 2px solid #333;
+}
+
+td {
+    border-bottom: 1px solid #ccc;
+}
+
+th,
+td {
+    padding: 6px 4px;
+}
+
+.num {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.total td {
+    font-weight: bold;
+    border-top: 2px solid #333;
+}
+
+.paid,
+.pending {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 4px 8px;
+    color: #fff;
+}
+
+.paid {
+    background: #3c763d;
+}
+
+.pending {
+    background: #8a6d3b;
+}

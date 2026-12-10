@@ -48,7 +48,8 @@ class OrderAdmin(admin.ModelAdmin):
         'created_at',
         'updated_at',
         'order_detail',
-        ]
+        'order_pdf',
+    ]
     list_filter = ['paid', 'created_at', 'updated_at']
     readonly_fields = ['yookassa_id']
     inlines = [OrderItemInline]
@@ -58,3 +59,8 @@ class OrderAdmin(admin.ModelAdmin):
     def order_detail(self, obj):
         url = reverse('orders:admin_order_detail', args=[obj.id])
         return format_html('<a href="{}">Посмотреть</a>', url)
+
+    @admin.display(description='Счёт')
+    def order_pdf(self, obj):
+        url = reverse('orders:admin_order_pdf', args=[obj.id])
+        return format_html('<a href="{}">PDF</a>', url)

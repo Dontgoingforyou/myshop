@@ -12,6 +12,7 @@ from yookassa import Configuration, Payment
 from yookassa.domain.notification import WebhookNotificationEventType, WebhookNotificationFactory
 
 from orders.models import Order
+from .tasks import payment_completed as payment_completed_task
 
 Configuration.account_id = settings.YOOKASSA_SHOP_ID
 Configuration.secret_key = settings.YOOKASSA_SECRET_KEY
@@ -86,3 +87,4 @@ def _mark_order_paid(payment):
         return
     order.paid = True
     order.save(update_fields=['paid'])
+    payment_completed_task.delay(order.id)

@@ -55,6 +55,7 @@
 
 {% block object-tools %}
     <ul class="object-tools">
+        <li><a href="{% url 'orders:admin_order_pdf' order.id %}">PDF</a></li>
         <li><a href="#" onclick="window.print(); return false;">Печать</a></li>
     </ul>
 {% endblock %}
