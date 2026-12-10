@@ -1,6 +1,7 @@
-from decimal import Decimal
+from decimal import Decimal, ROUND_HALF_UP
 from django.conf import settings
 from shop.models import Product
+from coupons.models import Coupon
 
 
 class Cart:
@@ -11,6 +12,7 @@ class Cart:
         if not cart:
             cart = self.session[settings.CART_SESSION_ID] = {}
         self.cart = cart
+        self.coupon_id = self.session.get('coupon_id')
 
     def __iter__(self):
         """ Итерация по товарам в корзине """
@@ -60,3 +62,24 @@ class Cart:
         """ Очистка корзины пользователя """
         del self.session[settings.CART_SESSION_ID]
         self.save()
+
+    @property
+    def coupon(self):
+        """ Получение купона из корзины """
+        if self.coupon_id:
+            try:
+                return Coupon.objects.get(id=self.coupon_id)
+            except Coupon.DoesNotExist:
+                pass
+        return None
+
+    def get_discount(self):
+        """ Получение скидки из купона """
+        if self.coupon:
+            discount = self.get_total_price() * Decimal(self.coupon.discount) / Decimal(100)
+            return discount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        return Decimal('0')
+
+    def get_total_price_after_discount(self):
+        """ Получение общей стоимости товаров в корзине после применения скидки """
+        return self.get_total_price() - self.get_discount()

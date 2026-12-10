@@ -22,7 +22,10 @@
                 </li>
                 {% endfor %}
             </ul>
-            <p class="order-total">Всего: {{ cart.get_total_price }} руб.</p>
+            {% if cart.coupon %}
+            <p>Купон {{ cart.coupon.code }} · {{ cart.coupon.discount }}%</p>
+            {% endif %}
+            <p class="order-total">Всего: {{ cart.get_total_price_after_discount|floatformat:2 }} руб.</p>
         </aside>
     </div>
     {% else %}

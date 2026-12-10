@@ -29,9 +29,19 @@
             {% endfor %}
         </tbody>
         <tfoot>
+            {% if order.coupon %}
+            <tr>
+                <td colspan="3">Сумма без скидки</td>
+                <td>{{ order.get_total_cost_before_discount|floatformat:2 }} руб.</td>
+            </tr>
+            <tr>
+                <td colspan="3">Купон {{ order.coupon.code }} · {{ order.discount }}%</td>
+                <td>−{{ order.get_discount|floatformat:2 }} руб.</td>
+            </tr>
+            {% endif %}
             <tr>
                 <td colspan="3">Всего</td>
-                <td colspan="1">{{ order.get_total_cost }} руб.</td>
+                <td colspan="1">{{ order.get_total_cost|floatformat:2 }} руб.</td>
             </tr>
         </tfoot>
     </table>

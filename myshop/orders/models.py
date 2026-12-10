@@ -1,5 +1,8 @@
+from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
+from decimal import Decimal, ROUND_HALF_UP
 from shop.models import Product
+from coupons.models import Coupon
 
 
 class Order(models.Model):
@@ -13,6 +16,20 @@ class Order(models.Model):
     updated_at = models.DateTimeField('Дата обновления', auto_now=True)
     paid = models.BooleanField('Оплачен', default=False)
     yookassa_id = models.CharField('Номер платежа', max_length=250, blank=True)
+    coupon = models.ForeignKey(
+        Coupon,
+        related_name='orders',
+        verbose_name='Купон',
+        on_delete=models.SET_NULL,
+        blank=True,
+        null=True
+    )
+    discount = models.IntegerField(
+        'Скидка',
+        default=0,
+        validators=[MinValueValidator(0), MaxValueValidator(100)],
+        help_text='Процент скидки',
+    )
 
     class Meta:
         verbose_name = 'Заказ'
@@ -26,7 +43,17 @@ class Order(models.Model):
         return f'Заказ {self.id}'
 
     def get_total_cost(self):
+        total_cost = self.get_total_cost_before_discount()
+        return total_cost - self.get_discount()
+
+    def get_total_cost_before_discount(self):
         return sum(item.get_cost() for item in self.items.all())
+
+    def get_discount(self):
+        if self.discount:
+            discount = self.get_total_cost_before_discount() * Decimal(self.discount) / Decimal(100)
+            return discount.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP)
+        return Decimal(0)
 
 
 class OrderItem(models.Model):

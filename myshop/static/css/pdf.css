@@ -38,6 +38,11 @@ td {
     white-space: nowrap;
 }
 
+.subtotal td,
+.discount td {
+    color: #555;
+}
+
 .total td {
     font-weight: bold;
     border-top: 2px solid #333;
